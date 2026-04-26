@@ -28,65 +28,6 @@ products=[Product2(id=1,name="laptop",description="mac laptop",price=90000.0,qua
 
 print("products",products)
 print("products type",type(products))
-for i in products:
-    print("i",i)
-    print("type",type(i))
-
-"""
-
-def get_db():
-    
-    db=s1()
-    try:
-        yield db
-    finally:
-        db.close()
-    
-          
-          
-def init__db():
-    db=s1()
-    count=db.query(database_models.Product1).count
-    if count==0:
-        for product in products:
-            db.add(database_models.Product1(**product.model_dump()))
-            print(database_models.Product1(**product.model_dump()))
-            db.commit()
-init__db()
-    
-
-@obj.get("/")
-def greet():
-    return "hello"
-
-@obj.get("/products")
-def get_products(db:Session = Depends(get_db)):
-   # db=s1()
-   # db.query()
-   
-   db_product=db.query(database_models.Product1).all()
-   return db_product
-    #return products
-#my logic
-
-@obj.get("/products/{id}")
-def get_product_by_id(id:int):
-    length_prod=len(products)
-    if id<=(length_prod-1):
-        return products[id-1]
-    else:
-        return "invalid id number"
-
-    
-#telusko logic   
-@obj.get("/products/{id}/new")
-def get_product_by_id1(id:int):
-    for i in products:
-        if i.id==id:
-            return i
-    return "product not found"
-
-"""
 
 @obj.get("/products/")
 def get_all_products():
